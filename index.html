@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bingo Ambiental 🌍</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #eaf6f0;
+    }
+    h1 { color: #2e7d32; }
+    #bingo {
+      display: grid;
+      grid-template-columns: repeat(5, 100px);
+      grid-gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .cell {
+      width: 100px;
+      height: 100px;
+      background: #fff;
+      border: 2px solid #2e7d32;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .cell:hover { background: #f1f8e9; }
+    .marked {
+      background: #a5d6a7;
+      border: 2px solid #1b5e20;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Bingo Ambiental: Impacto del Software 🌍</h1>
+<div id="bingo"></div>
+<button onclick="sortear()">Sortear símbolo</button>
+<p id="sorteo"></p>
+
+<script>
+const simbolos = ["🌐","⚡","🌱","♻️","🖥️","💻","🔋","🌍","🏢","🚯",
+                  "☁️","🔌","🛰️","🌡️","🏭","📊","📦","📡","🌊","🌌"];
+
+let usados = [];
+
+// Generar cartón aleatorio único
+function generarCarton() {
+  let contenedor = document.getElementById("bingo");
+  let pool = [...simbolos];
+  for (let i = 0; i < 25; i++) {
+    // Elegir símbolo al azar y quitarlo de la lista
+    let index = Math.floor(Math.random() * pool.length);
+    let simbolo = pool[index];
+    pool.splice(index, 1);
+
+    let celda = document.createElement("div");
+    celda.className = "cell";
+    celda.textContent = simbolo;
+    celda.onclick = () => celda.classList.toggle("marked");
+    contenedor.appendChild(celda);
+
+    // Si se acaban los símbolos, rellenar de nuevo desde lista completa
+    if (pool.length === 0) pool = [...simbolos];
+  }
+}
+
+// Sortear un símbolo global (como "bolillero")
+function sortear() {
+  if (usados.length === simbolos.length) {
+    document.getElementById("sorteo").textContent = "¡Ya salieron todos los símbolos!";
+    return;
+  }
+  let elegido;
+  do {
+    elegido = simbolos[Math.floor(Math.random() * simbolos.length)];
+  } while (usados.includes(elegido));
+  usados.push(elegido);
+  document.getElementById("sorteo").textContent = "Salió: " + elegido;
+}
+
+generarCarton();
+</script>
+
+</body>
+</html>
